@@ -43,7 +43,7 @@ body {
   background: var(--bg); color: var(--fg); font-family: var(--font);
   font-size: 15px; line-height: 1.45;
   padding-top: max(24px, env(safe-area-inset-top, 0px));
-  padding-bottom: max(48px, calc(env(safe-area-inset-bottom, 0px) + 24px));
+  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
@@ -128,6 +128,19 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
 .setup { margin-top: 10vh; }
 .setup h1 { font-size: 26px; font-weight: 500; }
 .setup p { color: var(--muted); margin: 0; }
+
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.tab { flex: 1; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 11px; padding: 8px 4px 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+.tab svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tab[aria-current="page"] { color: var(--accent); font-weight: 600; }
+.page { display: flex; flex-direction: column; gap: 24px; }
+.page > h2.title { font-size: 24px; font-weight: 500; }
+.panel.flat { gap: 12px; }
+.panel h3 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.qr { width: 200px; height: 200px; max-width: 100%; background: #fff; border-radius: 10px; padding: 8px; align-self: center; }
+.secret { font-family: ui-monospace, Menlo, monospace; font-size: 13px; overflow-wrap: anywhere; user-select: all; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; }
+.status-ok { color: var(--good); font-weight: 500; }
+.histlink { align-self: stretch; text-align: center; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -146,6 +159,19 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
     </label>
     <div class="msg" id="login-msg" role="status"></div>
     <div class="actions"><button class="btn primary" id="login-go" type="button">Войти</button></div>
+  </section>
+
+  <section id="mfa" class="setup panel" hidden>
+    <h1>Код подтверждения</h1>
+    <p>Введите 6-значный код из приложения-аутентификатора.</p>
+    <label for="mfa-code">Код
+      <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+    </label>
+    <div class="msg" id="mfa-msg" role="status"></div>
+    <div class="actions">
+      <button class="btn primary" id="mfa-go" type="button">Подтвердить</button>
+      <button class="btn" id="mfa-out" type="button">Выйти</button>
+    </div>
   </section>
 
   <section id="setup" class="setup panel" hidden>
@@ -169,106 +195,147 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
   </section>
 
   <div id="app" hidden>
-    <div class="syncline"><span class="dot" id="sync-dot"></span><span id="sync-text">Синхронизировано</span></div>
-    <div class="switcher" id="switcher">
-      <label for="view-select">Счёт
-        <select id="view-select"></select>
-      </label>
-      <button class="link" id="manage" type="button">Управление</button>
-    </div>
-
-    <header class="balance">
-      <div class="eyebrow" id="eyebrow">Доступно сейчас</div>
-      <div class="big num" id="balance">—</div>
-      <div class="totalline num" id="totalline" hidden>Доступно Total: <b id="total-val">—</b></div>
-      <div class="facts num">
-        <span>Потрачено в <span id="month-name">этом месяце</span>: <b id="month-spent">—</b></span>
-      </div>
-      <div class="facts num">
-        <span>Начальный: <b id="f-start">—</b></span>
-        <span>Пополнения: <b id="f-in">—</b></span>
-        <span>Расходы: <b id="f-out">—</b></span>
-      </div>
-      <div class="acc-list num" id="acc-list" hidden></div>
-    </header>
-
-    <form class="panel" id="op-form" autocomplete="off">
-      <h2 id="form-title">Новая операция</h2>
-      <label for="op-acct" id="op-acct-wrap">Счёт
-        <select id="op-acct"></select>
-      </label>
-      <div class="seg" role="group" aria-label="Тип операции">
-        <button type="button" id="t-expense" aria-pressed="true">Расход</button>
-        <button type="button" id="t-income" aria-pressed="false">Пополнение</button>
-      </div>
-      <div class="row2">
-        <label for="op-amount">Сумма
-          <input id="op-amount" inputmode="decimal" placeholder="0,00">
+    <!-- Баланс -->
+    <section id="tab-home" class="page">
+      <div class="syncline"><span class="dot" id="sync-dot"></span><span id="sync-text">Синхронизировано</span></div>
+      <div class="switcher" id="switcher">
+        <label for="view-select">Счёт
+          <select id="view-select"></select>
         </label>
-        <label for="op-date">Дата
-          <input id="op-date" type="date">
-        </label>
+        <button class="link" id="manage" type="button">Управление</button>
       </div>
-      <label for="op-note">Комментарий
-        <input id="op-note" maxlength="120" placeholder="Например, продукты">
-      </label>
-      <div class="msg" id="op-msg" role="status"></div>
-      <div class="actions">
-        <button class="btn primary" id="op-save" type="submit">Добавить</button>
-        <button class="btn" id="op-cancel" type="button" hidden>Отмена</button>
-      </div>
-    </form>
 
-    <section class="history">
-      <div class="history-head"><h2>История по дням</h2><span class="hint" id="count"></span></div>
-      <div id="days"></div>
-      <div class="msg" id="list-msg" role="status"></div>
+      <header class="balance">
+        <div class="eyebrow" id="eyebrow">Доступно сейчас</div>
+        <div class="big num" id="balance">—</div>
+        <div class="totalline num" id="totalline" hidden>Доступно Total: <b id="total-val">—</b></div>
+        <div class="acc-list num" id="acc-list" hidden></div>
+      </header>
+
+      <form class="panel" id="op-form" autocomplete="off">
+        <h2 id="form-title">Новая операция</h2>
+        <label for="op-acct" id="op-acct-wrap">Счёт
+          <select id="op-acct"></select>
+        </label>
+        <div class="seg" role="group" aria-label="Тип операции">
+          <button type="button" id="t-expense" aria-pressed="true">Расход</button>
+          <button type="button" id="t-income" aria-pressed="false">Пополнение</button>
+        </div>
+        <div class="row2">
+          <label for="op-amount">Сумма
+            <input id="op-amount" inputmode="decimal" placeholder="0,00">
+          </label>
+          <label for="op-date">Дата
+            <input id="op-date" type="date">
+          </label>
+        </div>
+        <label for="op-note">Комментарий
+          <input id="op-note" maxlength="120" placeholder="Например, продукты">
+        </label>
+        <div class="msg" id="op-msg" role="status"></div>
+        <div class="actions">
+          <button class="btn primary" id="op-save" type="submit">Добавить</button>
+          <button class="btn" id="op-cancel" type="button" hidden>Отмена</button>
+        </div>
+      </form>
+
+      <button class="btn histlink" id="to-history" type="button">Посмотреть историю</button>
     </section>
 
-    <details class="settings" id="settings">
-      <summary>Настройки и счета</summary>
-      <div class="body">
-        <div class="sect">
-          <h3>Счета</h3>
-          <div id="acct-editor" class="sect"></div>
-          <div class="acct-edit" id="acct-add">
-            <label for="new-name">Новый счёт
-              <input id="new-name" maxlength="40" placeholder="Название, например Карта или Наличные">
-            </label>
-            <label for="new-start">Начальный баланс
-              <input id="new-start" inputmode="decimal" placeholder="0,00">
-            </label>
-            <div class="actions"><button class="btn" id="new-go" type="button">Добавить счёт</button></div>
-          </div>
-        </div>
-        <div class="sect">
-          <h3>Валюта</h3>
-          <label for="set-currency">Общая для всех счетов
-            <select id="set-currency"></select>
+    <!-- История -->
+    <section id="tab-history" class="page" hidden>
+      <h2 class="title">История</h2>
+      <div class="switcher" id="hist-switcher">
+        <label for="hist-select">Счёт
+          <select id="hist-select"></select>
+        </label>
+      </div>
+      <div class="panel flat">
+        <div class="facts num" id="hist-facts"></div>
+      </div>
+      <section class="history">
+        <div class="history-head"><h2>Операции по дням</h2><span class="hint" id="count"></span></div>
+        <div id="days"></div>
+        <div class="msg" id="list-msg" role="status"></div>
+      </section>
+    </section>
+
+    <!-- Настройки -->
+    <section id="tab-settings" class="page" hidden>
+      <h2 class="title">Настройки</h2>
+
+      <div class="panel flat">
+        <h3>Безопасность</h3>
+        <div id="mfa-status">Двухфакторная защита: проверяю…</div>
+        <div class="actions"><button class="btn" id="mfa-enable" type="button" hidden>Включить двухфакторную защиту</button></div>
+        <div id="mfa-box" class="sect" hidden>
+          <div class="hint">Отсканируйте QR-код в приложении-аутентификаторе (Google Authenticator, Microsoft Authenticator, 1Password) или введите ключ вручную. Ключ сохраните в менеджер паролей: он понадобится, если вы потеряете телефон.</div>
+          <img class="qr" id="mfa-qr" alt="QR-код для аутентификатора">
+          <div class="secret" id="mfa-secret"></div>
+          <label for="mfa-setup-code">Код из приложения
+            <input id="mfa-setup-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
           </label>
-          <div class="actions"><button class="btn" id="cur-save" type="button">Сохранить валюту</button></div>
+          <div class="actions"><button class="btn primary" id="mfa-confirm" type="button">Подтвердить и включить</button></div>
         </div>
-        <div class="sect">
-          <h3>Данные</h3>
-          <div class="actions">
-            <button class="btn" id="exp-go" type="button">Скопировать данные</button>
-            <button class="btn" id="imp-toggle" type="button">Импорт</button>
-          </div>
-          <textarea id="data-box" hidden aria-label="Данные в формате JSON" spellcheck="false"></textarea>
-          <div class="actions" id="imp-actions" hidden>
-            <button class="btn primary" id="imp-go" type="button">Импортировать</button>
-          </div>
-          <div class="hint">Импорт добавляет данные к уже существующим. Вставьте JSON, скопированный из старой версии.</div>
+        <div class="msg" id="mfa-setup-msg" role="status"></div>
+      </div>
+
+      <div class="panel flat">
+        <h3>Счета</h3>
+        <div id="acct-editor" class="sect"></div>
+        <div class="acct-edit" id="acct-add">
+          <label for="new-name">Новый счёт
+            <input id="new-name" maxlength="40" placeholder="Название, например Карта или Наличные">
+          </label>
+          <label for="new-start">Начальный баланс
+            <input id="new-start" inputmode="decimal" placeholder="0,00">
+          </label>
+          <div class="actions"><button class="btn" id="new-go" type="button">Добавить счёт</button></div>
         </div>
         <div class="hint">Балансы счетов независимы. Изменение начального баланса пересчитывает остаток, операции остаются как есть.</div>
-        <div class="msg" id="set-msg" role="status"></div>
-        <div class="sect">
-          <div class="actions"><button class="btn danger" id="logout" type="button">Выйти из аккаунта</button></div>
-        </div>
       </div>
-    </details>
+
+      <div class="panel flat">
+        <h3>Валюта</h3>
+        <label for="set-currency">Общая для всех счетов
+          <select id="set-currency"></select>
+        </label>
+        <div class="actions"><button class="btn" id="cur-save" type="button">Сохранить валюту</button></div>
+      </div>
+
+      <div class="panel flat">
+        <h3>Данные</h3>
+        <div class="actions">
+          <button class="btn" id="exp-go" type="button">Скопировать данные</button>
+          <button class="btn" id="imp-toggle" type="button">Импорт</button>
+        </div>
+        <textarea id="data-box" hidden aria-label="Данные в формате JSON" spellcheck="false"></textarea>
+        <div class="actions" id="imp-actions" hidden>
+          <button class="btn primary" id="imp-go" type="button">Импортировать</button>
+        </div>
+        <div class="hint">Импорт добавляет данные к уже существующим.</div>
+      </div>
+
+      <div class="msg" id="set-msg" role="status"></div>
+      <div class="actions"><button class="btn danger" id="logout" type="button">Выйти из аккаунта</button></div>
+    </section>
   </div>
 </main>
+
+<nav class="tabbar" id="tabbar" aria-label="Разделы" hidden>
+  <button class="tab" data-tab="home" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10V8a2 2 0 0 1 2-2h11"/><circle cx="16.5" cy="13.5" r="1.2"/></svg>
+    <span>Баланс</span>
+  </button>
+  <button class="tab" data-tab="history" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <span>История</span>
+  </button>
+  <button class="tab" data-tab="settings" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+    <span>Настройки</span>
+  </button>
+</nav>
 
 <script src="vendor/supabase.js"></script>
 <script>
@@ -288,7 +355,7 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
     syncing: false,
     view: "total", type: "expense", editing: null,
     confirmId: null, confirmAcct: null, busy: false, lastAcct: null, syncView: null,
-    selSig: "", edSig: "", lastError: ""
+    selSig: "", edSig: "", lastError: "", tab: "home", returnTab: null, enrollId: null
   };
 
   /* ---------- хранилище в браузере ---------- */
@@ -409,6 +476,7 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
         var ses = null;
         try { var gs = await sb.auth.getSession(); ses = gs.data && gs.data.session; } catch (e) {}
         if (!ses) { S.uid = null; showScreen("login"); return; } /* локальная копия и очередь сохраняются до повторного входа */
+        if (await needMfa()) { S.uid = null; showScreen("mfa"); return; }
       }
       while (S.queue.length) {
         var it = S.queue[0];
@@ -479,8 +547,25 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
   $("t-expense").onclick = function () { setType("expense"); };
   $("t-income").onclick = function () { setType("income"); };
   $("op-acct").addEventListener("change", function () { S.lastAcct = this.value; });
-  $("view-select").addEventListener("change", function () { S.view = this.value; S.confirmId = null; saveView(); render(); });
-  $("manage").onclick = function () { var d = $("settings"); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  function onViewChange() { S.view = this.value; S.confirmId = null; saveView(); render(); }
+  $("view-select").addEventListener("change", onViewChange);
+  $("hist-select").addEventListener("change", onViewChange);
+
+  function setTab(t) {
+    S.tab = t;
+    render();
+    if (t === "settings") refreshMfaStatus();
+    window.scrollTo(0, 0);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+    b.onclick = function () { S.returnTab = null; setTab(b.getAttribute("data-tab")); };
+  });
+  $("manage").onclick = function () { setTab("settings"); };
+  $("to-history").onclick = function () { setTab("history"); };
+
+  function leaveForm() {
+    if (S.returnTab) { var t = S.returnTab; S.returnTab = null; setTab(t); } else render();
+  }
 
   function resetForm() {
     S.editing = null;
@@ -491,10 +576,11 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
     S.syncView = null;
     say("op-msg", "");
   }
-  $("op-cancel").onclick = function () { resetForm(); render(); };
+  $("op-cancel").onclick = function () { resetForm(); leaveForm(); };
 
   function startEdit(op) {
     S.editing = op.id; S.confirmId = null;
+    S.returnTab = S.tab === "history" ? "history" : null;
     setType(op.type);
     $("op-amount").value = String(op.amount).replace(".", ",");
     $("op-date").value = op.date; $("op-note").value = op.note || "";
@@ -503,8 +589,9 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
     $("op-save").textContent = "Сохранить";
     $("op-cancel").hidden = false;
     say("op-msg", "");
-    $("op-form").scrollIntoView({ behavior: "smooth", block: "start" });
+    S.tab = "home";
     render();
+    window.scrollTo(0, 0);
   }
 
   $("op-form").addEventListener("submit", function (ev) {
@@ -520,7 +607,7 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
       id: old ? old.id : uuid(), accountId: acct, type: S.type, amount: amount, date: date,
       note: $("op-note").value.trim(), createdAt: old ? old.createdAt : Date.now()
     });
-    resetForm(); render();
+    resetForm(); leaveForm();
   });
 
   /* ---------- вход ---------- */
@@ -664,8 +751,10 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
   function showScreen(name) {
     $("loading").hidden = name !== "loading";
     $("login").hidden = name !== "login";
+    $("mfa").hidden = name !== "mfa";
     $("setup").hidden = name !== "setup";
     $("app").hidden = name !== "app";
+    $("tabbar").hidden = name !== "app";
   }
 
   function render() {
@@ -698,17 +787,24 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
     var T = sum(scope), ALL = sum(list);
 
     $("switcher").hidden = !multi;
+    $("hist-switcher").hidden = !multi;
+    ["tab-home", "tab-history", "tab-settings"].forEach(function (id) { $(id).hidden = id !== "tab-" + S.tab; });
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+      if (b.getAttribute("data-tab") === S.tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
     var sig = list.map(function (a) { return a.id + "|" + a.name; }).join("\n");
-    var vs = $("view-select");
+    var vs = $("view-select"), hs = $("hist-select");
     if (sig !== S.selSig) {
-      S.selSig = sig; vs.textContent = "";
-      var o0 = el("option", "", "Все счета · Total"); o0.value = "total"; vs.appendChild(o0);
-      list.forEach(function (a) { var o = el("option", "", a.name); o.value = a.id; vs.appendChild(o); });
+      S.selSig = sig; vs.textContent = ""; hs.textContent = "";
+      [vs, hs].forEach(function (sel) {
+        var o0 = el("option", "", "Все счета · Total"); o0.value = "total"; sel.appendChild(o0);
+        list.forEach(function (a) { var o = el("option", "", a.name); o.value = a.id; sel.appendChild(o); });
+      });
       var fa = $("op-acct"); var keep = fa.value; fa.textContent = "";
       list.forEach(function (a) { var o = el("option", "", a.name); o.value = a.id; fa.appendChild(o); });
       fa.value = ids[keep] ? keep : list[0].id;
     }
-    vs.value = view;
+    vs.value = view; hs.value = view;
     $("op-acct-wrap").hidden = !multi;
 
     if (!S.editing && S.syncView !== view) {
@@ -720,11 +816,11 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
     var b = $("balance"); b.textContent = money(T.bal); b.className = "big num" + (T.bal < 0 ? " neg" : "");
     $("totalline").hidden = !(multi && view !== "total");
     $("total-val").textContent = money(ALL.bal);
-    $("f-start").textContent = money(r2(T.start));
-    $("f-in").textContent = "+" + money(r2(T.inc));
-    $("f-out").textContent = "−" + money(r2(T.out));
-    $("month-spent").textContent = money(r2(T.month));
-    $("month-name").textContent = new Date().toLocaleDateString("ru-RU", { month: "long" });
+    var hf = $("hist-facts"); hf.textContent = "";
+    [["Потрачено в " + new Date().toLocaleDateString("ru-RU", { month: "long" }), money(r2(T.month))],
+     ["Начальный", money(r2(T.start))], ["Пополнения", "+" + money(r2(T.inc))], ["Расходы", "−" + money(r2(T.out))]].forEach(function (f) {
+      var sp = el("span", "", f[0] + ": "); sp.appendChild(el("b", "", f[1])); hf.appendChild(sp);
+    });
 
     var al = $("acc-list"); al.textContent = "";
     al.hidden = !(multi && view === "total");
@@ -750,7 +846,7 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
     var keys = Object.keys(days).sort().reverse();
     var host = $("days"); host.textContent = "";
     paintSync();
-    if (!keys.length) { host.appendChild(el("div", "empty-state", "Операций пока нет. Добавьте первый расход или пополнение выше.")); return; }
+    if (!keys.length) { host.appendChild(el("div", "empty-state", "Операций пока нет. Добавьте первую на вкладке «Баланс».")); return; }
     var wrap = el("div", "history"); wrap.style.gap = "22px";
     keys.forEach(function (k) {
       var items = days[k].slice().sort(function (a, c) { return (c.createdAt || 0) - (a.createdAt || 0); });
@@ -787,8 +883,97 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
     host.appendChild(wrap);
   }
 
+  /* ---------- двухфакторная защита (TOTP) ---------- */
+  async function needMfa() {
+    try {
+      var r = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+      var a = r && r.data;
+      return !!(a && a.nextLevel === "aal2" && a.currentLevel !== "aal2");
+    } catch (e) { return false; }
+  }
+  async function verifiedFactors() {
+    var f = await sb.auth.mfa.listFactors();
+    return (f && f.data && f.data.totp) || [];
+  }
+  async function refreshMfaStatus() {
+    var st = $("mfa-status");
+    if (!navigator.onLine) { st.textContent = "Двухфакторная защита: нет сети, статус неизвестен"; return; }
+    try {
+      var t = await verifiedFactors();
+      if (t.length) {
+        st.textContent = "Двухфакторная защита: включена"; st.className = "status-ok";
+        $("mfa-enable").hidden = true; $("mfa-box").hidden = true;
+      } else {
+        st.textContent = "Двухфакторная защита: выключена"; st.className = "";
+        $("mfa-enable").hidden = !!S.enrollId;
+      }
+    } catch (e) { st.textContent = "Двухфакторная защита: не удалось проверить статус"; }
+  }
+  $("mfa-enable").onclick = async function () {
+    say("mfa-setup-msg", "");
+    $("mfa-enable").disabled = true;
+    try {
+      var f = await sb.auth.mfa.listFactors();
+      var all = (f && f.data && f.data.all) || [];
+      for (var i = 0; i < all.length; i++) if (all[i].status === "unverified") await sb.auth.mfa.unenroll({ factorId: all[i].id });
+      var r = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "Баланс" });
+      if (r.error) { say("mfa-setup-msg", "Не удалось начать настройку: " + r.error.message + ". Проверьте, что TOTP включён в Supabase (Authentication → Multi-Factor)."); }
+      else {
+        S.enrollId = r.data.id;
+        $("mfa-qr").src = r.data.totp.qr_code;
+        $("mfa-secret").textContent = r.data.totp.secret;
+        $("mfa-box").hidden = false; $("mfa-enable").hidden = true;
+        $("mfa-setup-code").value = "";
+      }
+    } catch (e) { say("mfa-setup-msg", "Нет сети. Повторите позже."); }
+    $("mfa-enable").disabled = false;
+  };
+  $("mfa-confirm").onclick = async function () {
+    var code = $("mfa-setup-code").value.replace(/\s/g, "");
+    if (!S.enrollId) return;
+    if (!/^\d{6}$/.test(code)) { say("mfa-setup-msg", "Введите 6 цифр из приложения."); return; }
+    $("mfa-confirm").disabled = true;
+    try {
+      var r = await sb.auth.mfa.challengeAndVerify({ factorId: S.enrollId, code: code });
+      if (r.error) say("mfa-setup-msg", "Неверный или просроченный код. Попробуйте ещё раз.");
+      else {
+        S.enrollId = null; $("mfa-box").hidden = true; $("mfa-secret").textContent = ""; $("mfa-qr").removeAttribute("src");
+        say("mfa-setup-msg", "Готово. Теперь при входе нужен код из приложения.", true);
+        refreshMfaStatus();
+      }
+    } catch (e) { say("mfa-setup-msg", "Нет сети. Повторите позже."); }
+    $("mfa-confirm").disabled = false;
+  };
+
+  $("mfa-go").onclick = async function () {
+    var code = $("mfa-code").value.replace(/\s/g, "");
+    if (!/^\d{6}$/.test(code)) { say("mfa-msg", "Введите 6 цифр из приложения."); return; }
+    $("mfa-go").disabled = true; say("mfa-msg", "Проверяю…", true);
+    try {
+      var t = await verifiedFactors();
+      if (!t.length) { say("mfa-msg", "Не найден фактор подтверждения. Выйдите и войдите заново."); }
+      else {
+        var r = await sb.auth.mfa.challengeAndVerify({ factorId: t[0].id, code: code });
+        if (r.error) say("mfa-msg", "Неверный или просроченный код. Попробуйте ещё раз.");
+        else {
+          $("mfa-code").value = ""; say("mfa-msg", "");
+          var g = await sb.auth.getSession();
+          if (g.data && g.data.session) await start(g.data.session); else showScreen("login");
+        }
+      }
+    } catch (e) { say("mfa-msg", "Нет сети. Повторите позже."); }
+    $("mfa-go").disabled = false;
+  };
+  $("mfa-code").addEventListener("keydown", function (e) { if (e.key === "Enter") $("mfa-go").click(); });
+  $("mfa-out").onclick = async function () {
+    S.uid = null; $("mfa-code").value = ""; say("mfa-msg", "");
+    try { await sb.auth.signOut(); } catch (e) {}
+    showScreen("login");
+  };
+
   /* ---------- запуск ---------- */
   async function start(session) {
+    if (navigator.onLine && await needMfa()) { S.uid = null; showScreen("mfa"); return; }
     S.uid = session.user.id;
     lsSet("bal.uid", S.uid);
     loadCache();
