@@ -416,6 +416,7 @@ body.lock { overflow: hidden; }
 
       <div class="msg" id="set-msg" role="status"></div>
       <div class="actions"><button class="btn danger" id="logout" type="button">Выйти из аккаунта</button></div>
+      <div class="hint" id="app-ver">Версия приложения: 9</div>
     </section>
   </div>
 
@@ -1553,7 +1554,15 @@ body.lock { overflow: hidden; }
   })();
 
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+    var hadCtl = !!navigator.serviceWorker.controller;
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(function (r) { try { r.update(); } catch (e) {} }).catch(function () {});
+    });
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      /* вышла новая версия: перезагружаем, если сейчас нет открытых окон ввода */
+      if (hadCtl && !S.layers.length && $("op-form").hidden && !window.__reloaded) { window.__reloaded = true; location.reload(); }
+      hadCtl = true;
+    });
   }
 })();
 </script>

@@ -1,6 +1,6 @@
 /* Service worker: оболочка приложения доступна без сети.
    Данные хранит само приложение (локальная копия и очередь отправки). */
-var VERSION = "bal-v8";
+var VERSION = "bal-v9";
 var SHELL = [
   "./",
   "index.html",
@@ -12,7 +12,7 @@ var SHELL = [
 ];
 
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL.map(function (u) { return new Request(u, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener("activate", function (e) {
@@ -30,7 +30,7 @@ self.addEventListener("fetch", function (e) {
   if (url.origin !== self.location.origin) return; /* запросы к Supabase не трогаем */
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (hit) {
-      var net = fetch(req).then(function (res) {
+      var net = fetch(new Request(req.url, { cache: "no-cache" })).then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
           caches.open(VERSION).then(function (c) { c.put(req, copy); });
