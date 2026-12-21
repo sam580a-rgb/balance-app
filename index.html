@@ -126,7 +126,7 @@ details.settings .body { display: flex; flex-direction: column; gap: 18px; paddi
 .setup h1 { font-size: 26px; font-weight: 500; }
 .setup p { color: var(--muted); margin: 0; }
 
-.tabbar { --muted: #55727a; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid rgba(14,27,72,.08); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.tabbar { --muted: #55727a; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; background: #fff; border-top: 1px solid rgba(14,27,72,.08); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 .tab { flex: 1; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 11px; padding: 8px 4px 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
 .tab svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tab[aria-current="page"] { color: var(--tab); font-weight: 600; }
@@ -416,7 +416,7 @@ body.lock { overflow: hidden; }
 
       <div class="msg" id="set-msg" role="status"></div>
       <div class="actions"><button class="btn danger" id="logout" type="button">Выйти из аккаунта</button></div>
-      <div class="hint" id="app-ver">Версия приложения: 9</div>
+      <div class="hint" id="app-ver">Версия приложения: 10</div>
     </section>
   </div>
 
