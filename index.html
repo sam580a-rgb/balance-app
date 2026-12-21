@@ -218,6 +218,58 @@ body.lock { overflow: hidden; }
 .fld input[type="date"] { text-align: center; text-align-last: center; }
 .btn.primary.big { padding: 16px; border-radius: 16px; font-size: 16px; font-weight: 700; margin-top: 4px; }
 .sheet .btn.danger { background: transparent; border-color: transparent; box-shadow: none; }
+
+/* --- разделение счёта --- */
+.qsplit { width: 100%; height: 52px; border: 1.5px solid #539BA9; border-radius: 26px; background: rgba(255,255,255,.55); color: #2c6f7e; font: inherit; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer; }
+.qsplit svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.acc-card .ico.lt { font-weight: 700; font-size: 22px; letter-spacing: -.01em; }
+.acc-card .ico.lt.two { font-size: 18px; }
+.acc-card .ico.yl { background: #FDC323; color: #3d2f00; }
+.acc-card .grow { flex: 1; min-width: 0; }
+.acc-card .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.tagt { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 8px; padding: 2px 7px; margin-left: 8px; vertical-align: 2px; background: #fff3cf; color: #7a5a00; }
+.badge { margin-left: auto; background: #FDC323; color: #3d2f00; font-weight: 700; font-size: 14px; border-radius: 14px; min-width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; padding: 0 9px; flex: none; }
+.warnbox { background: #fff3cf; color: #6b4e00; border-radius: 14px; padding: 11px 14px; font-size: 13.5px; line-height: 1.35; margin-top: 12px; }
+.notebox { font-size: 12.5px; color: var(--muted); background: #eef6f8; border-radius: 12px; padding: 9px 12px; line-height: 1.35; }
+.sp-sub { font-size: 12.5px; color: #7a959c; font-weight: 600; margin-top: -4px; overflow-wrap: anywhere; }
+.sp-rows { display: flex; flex-direction: column; gap: 8px; }
+.sp-row { display: flex; align-items: center; gap: 12px; background: #f3f7f9; border-radius: 16px; padding: 10px 12px; text-align: left; }
+.sp-row .av { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 18px; flex: none; }
+.sp-row .av.two { font-size: 15px; }
+.sp-row .av svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.sp-row .nm { flex: 1; min-width: 0; font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+.sp-row .nm small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; margin-top: 1px; }
+.sp-row input { width: 104px; flex: none; text-align: right; font-weight: 700; font-size: 16px; padding: 9px 12px; border-radius: 12px; border: 1px solid #dbe6ea; }
+.sp-row .rm { width: 28px; height: 28px; border-radius: 50%; border: 0; background: #e4edf0; color: #55727a; display: flex; align-items: center; justify-content: center; flex: none; padding: 0; cursor: pointer; }
+.sp-row .rm svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+.sp-row .mini { flex: none; font: inherit; font-weight: 700; font-size: 14px; border: 1.5px solid #539BA9; color: #2c6f7e; background: #fff; border-radius: 12px; padding: 8px 13px; cursor: pointer; }
+.chip.soft { background: #e1f1f4; color: #2c6f7e; font-weight: 600; }
+.sp-total { display: flex; justify-content: space-between; align-items: center; border-radius: 14px; padding: 11px 14px; font-weight: 600; font-size: 14px; background: #eef6f8; color: #2c6f7e; }
+.sp-total.ok { background: #e0f3ec; color: #00634d; }
+.sp-total.bad { background: #fde8ec; color: #b3354f; }
+.lnk { border: 0; background: transparent; color: #2c6f7e; font: inherit; font-weight: 600; font-size: 15px; padding: 8px; cursor: pointer; }
+.unc { background: #fff; border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 16px rgba(15,47,54,.07); text-align: left; display: flex; flex-direction: column; gap: 8px; border: 1px solid #edf2f4; }
+.unc .t { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.unc .t b { font-size: 16px; overflow-wrap: anywhere; }
+.unc .t span { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.bar { height: 7px; border-radius: 4px; background: #e4edf0; overflow: hidden; }
+.bar i { display: block; height: 100%; background: #539BA9; }
+.unc .m { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.unc .m b { color: var(--fg); }
+.age { font-size: 11px; font-weight: 600; border-radius: 8px; padding: 2px 8px; background: #fff3cf; color: #7a5a00; }
+.age.old { background: #ffe3b0; color: #6b3a00; }
+.btn.sec { background: #fff; border: 1.5px solid #539BA9; color: #2c6f7e; box-shadow: none; font-weight: 700; padding: 11px; border-radius: 16px; }
+.arch-row { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 18px; padding: 12px 14px; box-shadow: 0 4px 16px rgba(15,47,54,.07); width: 100%; border: 0; font: inherit; color: var(--fg); text-align: left; cursor: pointer; margin-bottom: 10px; }
+.arch-row .av { width: 42px; height: 42px; border-radius: 50%; background: #9fb8c0; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; flex: none; }
+.arch-row .av.two { font-size: 15px; }
+.arch-row .nm { flex: 1; min-width: 0; font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
+.arch-row .nm small { display: block; font-weight: 500; font-size: 13px; color: var(--muted); }
+.arch-row .v { font-weight: 700; white-space: nowrap; }
+.sheet .fld.left { text-align: left; }
+.sheet.tall { gap: 10px; }
+.msg.center { text-align: center; }
+.sp-step { display: flex; flex-direction: column; gap: 12px; }
+.sp-step[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -284,6 +336,7 @@ body.lock { overflow: hidden; }
         <button class="qbtn" id="q-expense" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>Расход</button>
         <button class="qbtn" id="q-income" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Пополнение</button>
       </div>
+      <button class="qsplit" id="q-split" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v6M12 10l-6 6M12 10l6 6"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="12" cy="3.5" r="1.2"/></svg>Разделить счёт</button>
       <div class="acc-list" id="acc-list"></div>
     </section>
 
@@ -375,6 +428,51 @@ body.lock { overflow: hidden; }
     <button class="btn danger" id="op-delete" type="button" hidden>Удалить операцию</button>
   </form>
 
+  <form class="sheet tall" id="sp-form" autocomplete="off" hidden role="dialog" aria-modal="true" aria-labelledby="sp-title">
+    <div class="handle"></div>
+    <div class="sh-h"><h2 id="sp-title">Разделить счёт</h2><button class="cl" id="sp-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="sp-s1" class="sp-step">
+      <label class="amt-wrap" for="sp-amount"><input id="sp-amount" inputmode="decimal" placeholder="0,00" aria-label="Сумма чека"><span class="cur" id="sp-cur"></span></label>
+      <label class="fld" for="sp-date">Дата<input id="sp-date" type="date"></label>
+      <label class="fld" for="sp-note">Комментарий<input id="sp-note" maxlength="120" placeholder="Например, ужин"></label>
+      <div class="notebox">Чек сам ничего не списывает. Каждому выбранному счёту запишется его доля.</div>
+      <div class="msg center" id="sp-msg1" role="status"></div>
+      <button class="btn primary big" id="sp-next" type="button">Дальше</button>
+    </div>
+    <div id="sp-s2" class="sp-step" hidden>
+      <div class="sp-sub" id="sp-sub"></div>
+      <div class="chips"><button class="chip soft" id="sp-equal" type="button">Поделить поровну</button><button class="chip soft" id="sp-rest" type="button">Остаток на меня</button></div>
+      <div class="sp-rows" id="sp-rows"></div>
+      <div class="chips"><button class="chip" id="sp-tmp" type="button">+ Временный счёт</button><button class="chip" id="sp-arch" type="button">Из архива</button></div>
+      <div class="sp-total" id="sp-total"></div>
+      <div class="msg center" id="sp-msg2" role="status"></div>
+      <button class="btn primary big" id="sp-save" type="button">Сохранить</button>
+      <button class="lnk" id="sp-later" type="button">Распределить позже</button>
+      <button class="lnk" id="sp-back" type="button">Изменить сумму или дату</button>
+      <button class="btn danger" id="sp-del" type="button" hidden>Удалить чек</button>
+    </div>
+  </form>
+  <div class="sheet tall" id="tmp-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="tmp-title">
+    <div class="handle"></div>
+    <div class="sh-h"><h2 id="tmp-title">Временный счёт</h2><button class="cl" id="tmp-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <label class="fld" for="tmp-name">Имя<input id="tmp-name" maxlength="40" placeholder="Например, Вася"></label>
+    <div class="notebox">Когда баланс станет 0 и пробудет так больше суток, счёт уйдёт в архив вместе с историей.</div>
+    <div class="msg center" id="tmp-msg" role="status"></div>
+    <button class="btn primary big" id="tmp-go" type="button">Добавить</button>
+  </div>
+  <div class="sheet tall" id="arc-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="arc-title">
+    <div class="handle"></div>
+    <div class="sh-h"><h2 id="arc-title">Из архива</h2><button class="cl" id="arc-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sp-sub">Счёт вернётся из архива, история сохранится</div>
+    <div class="sp-rows" id="arc-rows"></div>
+  </div>
+  <div class="sheet tall" id="un-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="un-title">
+    <div class="handle"></div>
+    <div class="sh-h"><h2 id="un-title">Нераспределённые</h2><button class="cl" id="un-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sp-sub">Чеки, которые вы отложили на потом</div>
+    <div class="sp-rows" id="un-rows"></div>
+  </div>
+
 </main>
 
 <nav class="tabbar" id="tabbar" aria-label="Разделы" hidden>
@@ -405,8 +503,8 @@ body.lock { overflow: hidden; }
 
   var S = {
     uid: null,
-    data: { settings: null, accounts: [], ops: [], pulled: false },
-    queue: [],
+    data: { settings: null, accounts: [], ops: [], splits: [], pulled: false },
+    queue: [], layers: [], sp: null,
     syncing: false,
     view: "total", type: "expense", editing: null,
     confirmId: null, confirmAcct: null, busy: false, lastAcct: null, syncView: null,
@@ -421,7 +519,7 @@ body.lock { overflow: hidden; }
   function save() { lsSet(cacheKey(), JSON.stringify({ data: S.data, queue: S.queue })); }
   function loadCache() {
     var raw = lsGet(cacheKey());
-    S.data = { settings: null, accounts: [], ops: [], pulled: false };
+    S.data = { settings: null, accounts: [], ops: [], splits: [], pulled: false };
     S.queue = [];
     if (!raw) return;
     try {
@@ -429,6 +527,7 @@ body.lock { overflow: hidden; }
       if (o && o.data) S.data = o.data;
       if (o && o.queue) S.queue = o.queue;
     } catch (e) {}
+    if (!S.data.splits) S.data.splits = [];
   }
   var sv = lsGet("bal.view"); if (sv) S.view = sv;
   function saveView() { lsSet("bal.view", S.view); }
@@ -485,10 +584,12 @@ body.lock { overflow: hidden; }
   function send(it) {
     var p = it.p;
     if (it.k === "settings") return sb.from("bal_settings").upsert({ user_id: S.uid, currency: p.currency });
-    if (it.k === "acct") return sb.from("bal_accounts").upsert({ id: p.id, user_id: S.uid, name: p.name, start_amount: p.start, created_at: new Date(p.createdAt).toISOString() });
+    if (it.k === "acct") return sb.from("bal_accounts").upsert({ id: p.id, user_id: S.uid, name: p.name, start_amount: p.start, created_at: new Date(p.createdAt).toISOString(), is_temp: !!p.temp, archived_at: p.archivedAt ? new Date(p.archivedAt).toISOString() : null, zero_since: p.zeroSince ? new Date(p.zeroSince).toISOString() : null });
     if (it.k === "acctDel") return sb.from("bal_accounts").delete().eq("id", p.id);
-    if (it.k === "op") return sb.from("bal_operations").upsert({ id: p.id, user_id: S.uid, account_id: p.accountId, type: p.type, amount: p.amount, op_date: p.date, note: p.note || "", created_at: new Date(p.createdAt).toISOString() });
+    if (it.k === "op") return sb.from("bal_operations").upsert({ id: p.id, user_id: S.uid, account_id: p.accountId, type: p.type, amount: p.amount, op_date: p.date, note: p.note || "", split_id: p.splitId || null, created_at: new Date(p.createdAt).toISOString() });
     if (it.k === "opDel") return sb.from("bal_operations").delete().eq("id", p.id);
+    if (it.k === "split") return sb.from("bal_splits").upsert({ id: p.id, user_id: S.uid, amount: p.amount, split_date: p.date, note: p.note || "", lines: p.lines || [], closed: !!p.closed, created_at: new Date(p.createdAt).toISOString() });
+    if (it.k === "splitDel") return sb.from("bal_splits").delete().eq("id", p.id);
     return Promise.resolve({ error: null });
   }
 
@@ -510,14 +611,16 @@ body.lock { overflow: hidden; }
     try {
       var st = await sb.from("bal_settings").select("currency").maybeSingle();
       if (st.error) throw st.error;
-      var accts = await fetchAll("bal_accounts", "id,name,start_amount,created_at", "created_at");
-      var ops = await fetchAll("bal_operations", "id,account_id,type,amount,op_date,note,created_at", "created_at");
+      var accts = await fetchAll("bal_accounts", "id,name,start_amount,created_at,is_temp,archived_at,zero_since", "created_at");
+      var ops = await fetchAll("bal_operations", "id,account_id,type,amount,op_date,note,split_id,created_at", "created_at");
+      var spl = await fetchAll("bal_splits", "id,amount,split_date,note,lines,closed,created_at", "created_at");
       if (uid !== S.uid || S.queue.length) return; /* за время загрузки появились новые правки */
       S.data = {
         pulled: true,
         settings: st.data ? { currency: st.data.currency } : null,
-        accounts: accts.map(function (a) { return { id: a.id, name: a.name, start: Number(a.start_amount) || 0, createdAt: Date.parse(a.created_at) || 0 }; }),
-        ops: ops.map(function (o) { return { id: o.id, accountId: o.account_id, type: o.type, amount: Number(o.amount), date: o.op_date, note: o.note || "", createdAt: Date.parse(o.created_at) || 0 }; })
+        accounts: accts.map(function (a) { return { id: a.id, name: a.name, start: Number(a.start_amount) || 0, createdAt: Date.parse(a.created_at) || 0, temp: !!a.is_temp, archivedAt: a.archived_at ? Date.parse(a.archived_at) : null, zeroSince: a.zero_since ? Date.parse(a.zero_since) : null }; }),
+        ops: ops.map(function (o) { return { id: o.id, accountId: o.account_id, type: o.type, amount: Number(o.amount), date: o.op_date, note: o.note || "", splitId: o.split_id || null, createdAt: Date.parse(o.created_at) || 0 }; }),
+        splits: spl.map(function (x) { return { id: x.id, amount: Number(x.amount), date: x.split_date, note: x.note || "", lines: Array.isArray(x.lines) ? x.lines : [], closed: !!x.closed, createdAt: Date.parse(x.created_at) || 0 }; })
       };
       save();
     } catch (e) { /* нет сети: работаем с локальной копией */ }
@@ -533,18 +636,22 @@ body.lock { overflow: hidden; }
         if (!ses) { S.uid = null; showScreen("login"); return; } /* локальная копия и очередь сохраняются до повторного входа */
         if (await needMfa()) { S.uid = null; showScreen("mfa"); return; }
       }
-      while (S.queue.length) {
-        var it = S.queue[0];
-        var res;
-        try { res = await send(it); } catch (e) { res = { error: { message: String(e) } }; }
-        if (res && res.error) {
-          if (retryable(res.error)) break;
-          S.queue.shift(); S.lastError = res.error.message || "Не удалось отправить изменение"; save();
-          continue;
+      for (var round = 0; round < 3; round++) {
+        while (S.queue.length) {
+          var it = S.queue[0];
+          var res;
+          try { res = await send(it); } catch (e) { res = { error: { message: String(e) } }; }
+          if (res && res.error) {
+            if (retryable(res.error)) break;
+            S.queue.shift(); S.lastError = res.error.message || "Не удалось отправить изменение"; save();
+            continue;
+          }
+          S.queue.shift(); save();
         }
-        S.queue.shift(); save();
+        if (S.queue.length) break;
+        await pull();
+        if (!housekeep()) break;
       }
-      if (!S.queue.length) await pull();
     } finally {
       S.syncing = false; paintSync(); render();
     }
@@ -560,11 +667,59 @@ body.lock { overflow: hidden; }
   }
 
   function mutate(kind, payload, apply) {
+    mutateMany([{ k: kind, p: payload }], apply);
+  }
+  function mutateMany(items, apply) {
     apply();
-    S.queue.push({ k: kind, p: payload });
+    items.forEach(function (it) { S.queue.push(it); });
+    housekeep();
     save(); render();
     sync();
   }
+
+  /* ---------- баланс, архив временных счетов, буквы ---------- */
+  var DAY = 24 * 3600 * 1000;
+  function balanceOf(a) {
+    var t = a.start || 0;
+    S.data.ops.forEach(function (o) { if (o.accountId === a.id) t += o.type === "income" ? o.amount : -o.amount; });
+    return r2(t);
+  }
+  /* временный счёт: баланс 0 дольше суток -> архив; появилась сумма -> возвращается сам */
+  function housekeep() {
+    var now = Date.now(), changed = false;
+    S.data.accounts.forEach(function (a) {
+      if (!a.temp) return;
+      var zero = balanceOf(a) === 0, zs = a.zeroSince || null, ar = a.archivedAt || null;
+      if (zero) { if (!zs) zs = now; else if (!ar && now - zs > DAY) ar = now; }
+      else { zs = null; ar = null; }
+      if (zs !== (a.zeroSince || null) || ar !== (a.archivedAt || null)) {
+        a.zeroSince = zs; a.archivedAt = ar;
+        S.queue.push({ k: "acct", p: Object.assign({}, a) });
+        changed = true;
+      }
+    });
+    if (changed) save();
+    return changed;
+  }
+  function letterMap() {
+    var used = {}, map = {};
+    accounts().forEach(function (a) {
+      var ch = Array.from(String(a.name || "").trim().replace(/^[^\p{L}\p{N}]+/u, ""));
+      if (!ch.length) ch = ["?"];
+      var n = 1, t;
+      for (;;) { t = ch.slice(0, n).join(""); if (!used[t.toLowerCase()] || n >= ch.length) break; n++; }
+      used[t.toLowerCase()] = 1;
+      map[a.id] = t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
+    });
+    return map;
+  }
+  function plural(n, one, few, many) {
+    var m = n % 100, d = n % 10;
+    if (m >= 11 && m <= 14) return many;
+    return d === 1 ? one : (d >= 2 && d <= 4 ? few : many);
+  }
+  function splitDone(sp) { return r2((sp.lines || []).reduce(function (t, l) { return t + (Number(l.v) || 0); }, 0)); }
+  function openSplits() { return S.data.splits.filter(function (x) { return !x.closed; }).sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); }); }
 
   /* ---------- счета и операции ---------- */
   function accounts() {
@@ -578,6 +733,7 @@ body.lock { overflow: hidden; }
     mutate("settings", { currency: currency }, function () { S.data.settings = { currency: currency }; });
   }
   function putAccount(a) {
+    a = Object.assign({ temp: false, archivedAt: null, zeroSince: null }, a);
     mutate("acct", a, function () { upsertLocal(S.data.accounts, a); });
   }
   function putOp(o) {
@@ -632,8 +788,8 @@ body.lock { overflow: hidden; }
     render();
   }
   function closeSheet() {
-    $("sheet-dim").hidden = true; $("op-form").hidden = true;
-    document.body.classList.remove("lock");
+    $("op-form").hidden = true;
+    if (!S.layers.length) { $("sheet-dim").hidden = true; document.body.classList.remove("lock"); }
     resetForm(); setType("expense");
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     render();
@@ -650,8 +806,8 @@ body.lock { overflow: hidden; }
   $("q-expense").onclick = function () { openSheet("expense"); };
   $("q-income").onclick = function () { openSheet("income"); };
   $("op-close").onclick = closeSheet;
-  $("sheet-dim").onclick = closeSheet;
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("op-form").hidden) closeSheet(); });
+  $("sheet-dim").onclick = function () { if (!closeTopLayer()) closeSheet(); };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !S.layers.length && !$("op-form").hidden) closeSheet(); });
 
   function startEdit(op) {
     resetForm();
@@ -689,6 +845,212 @@ body.lock { overflow: hidden; }
     });
     closeSheet();
   });
+
+
+  /* ---------- разделение счёта ---------- */
+  function showLayer(id) {
+    var e = $(id); e.hidden = false;
+    if (S.layers.indexOf(id) < 0) S.layers.push(id);
+    $("sheet-dim").hidden = false; document.body.classList.add("lock");
+  }
+  function hideLayer(id) {
+    $(id).hidden = true;
+    S.layers = S.layers.filter(function (x) { return x !== id; });
+    if (!S.layers.length && $("op-form").hidden) { $("sheet-dim").hidden = true; document.body.classList.remove("lock"); }
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }
+  function closeTopLayer() { if (S.layers.length) { var id = S.layers[S.layers.length - 1]; if (id === "sp-form") closeSplit(); else hideLayer(id); return true; } return false; }
+  function closeSplit() { S.sp = null; hideLayer("sp-form"); }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeTopLayer(); });
+
+  function avatar(cls, L) { return el("span", cls + (L.length > 1 ? " two" : ""), L); }
+  function openSplit(sp, step) {
+    var active = accounts().filter(function (a) { return !a.archivedAt; });
+    var rows = [{ a: "me", v: "" }];
+    var lineMap = {}; (sp ? sp.lines : []).forEach(function (l) { lineMap[l.a] = l.v; });
+    active.forEach(function (a) { rows.push({ a: a.id, v: lineMap[a.id] ? String(lineMap[a.id]).replace(".", ",") : "" }); });
+    if (sp) {
+      accounts().filter(function (a) { return a.archivedAt && lineMap[a.id]; }).forEach(function (a) { rows.push({ a: a.id, v: String(lineMap[a.id]).replace(".", ",") }); });
+      if (lineMap.me) rows[0].v = String(lineMap.me).replace(".", ",");
+    }
+    S.sp = { id: sp ? sp.id : null, createdAt: sp ? sp.createdAt : 0, rows: rows, confirmDel: false };
+    $("sp-amount").value = sp ? String(sp.amount).replace(".", ",") : "";
+    $("sp-date").value = sp ? sp.date : todayStr();
+    $("sp-note").value = sp ? sp.note : "";
+    $("sp-cur").textContent = cur();
+    say("sp-msg1", ""); say("sp-msg2", "");
+    showLayer("sp-form");
+    if (step === 2) goStep2(); else { setStep(1); setTimeout(function () { $("sp-amount").focus(); }, 60); }
+  }
+  function setStep(n) {
+    $("sp-s1").hidden = n !== 1; $("sp-s2").hidden = n !== 2;
+    $("sp-title").textContent = n === 1 ? "Разделить счёт" : "Распределить";
+  }
+  function spTotal() { return parseAmount($("sp-amount").value); }
+  $("sp-next").onclick = function () {
+    var t = spTotal();
+    if (!(t > 0)) { say("sp-msg1", "Введите сумму больше нуля."); return; }
+    if (!$("sp-date").value) { say("sp-msg1", "Укажите дату."); return; }
+    goStep2();
+  };
+  $("sp-amount").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("sp-next").click(); } });
+  function goStep2() {
+    setStep(2); S.sp.confirmDel = false; $("sp-del").textContent = "Удалить чек";
+    $("sp-del").hidden = !S.sp.id;
+    paintSp();
+  }
+  $("sp-back").onclick = function () { setStep(1); };
+  function rowDone() { return r2(S.sp.rows.reduce(function (t, r) { var n = parseAmount(r.v); return t + (n > 0 ? n : 0); }, 0)); }
+  function paintTotal() {
+    var t = spTotal(), d = rowDone(), box = $("sp-total");
+    var diff = r2(t - d);
+    box.className = "sp-total" + (diff === 0 ? " ok" : (diff < 0 ? " bad" : ""));
+    box.textContent = "";
+    box.appendChild(el("span", "", diff < 0 ? "Больше суммы на" : "Распределено"));
+    box.appendChild(el("span", "num", diff < 0 ? money(-diff) : money(d) + " из " + money(t)));
+  }
+  function paintSp() {
+    var acc = {}; accounts().forEach(function (a) { acc[a.id] = a; });
+    var L = letterMap();
+    $("sp-sub").textContent = ($("sp-note").value.trim() || "Чек") + " · " + money(spTotal()) + " · " + dayLabel($("sp-date").value);
+    var host = $("sp-rows"); host.textContent = "";
+    S.sp.rows = S.sp.rows.filter(function (r) { return r.a === "me" || acc[r.a]; });
+    S.sp.rows.forEach(function (r, i) {
+      var row = el("div", "sp-row");
+      var a = acc[r.a];
+      if (r.a === "me") {
+        var av = el("span", "av"); av.style.background = "#0f2f36";
+        av.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>';
+        row.appendChild(av);
+        var nm = el("div", "nm", "Моя доля"); nm.appendChild(el("small", "", "не влияет на баланс")); row.appendChild(nm);
+      } else {
+        var idx = accounts().filter(function (x) { return !x.archivedAt; }).indexOf(a);
+        var av2 = avatar("av", L[a.id]); av2.style.background = idx >= 0 ? ACC_COL[idx % ACC_COL.length] : "#9fb8c0"; row.appendChild(av2);
+        var nm2 = el("div", "nm", a.name); if (a.temp) nm2.appendChild(el("small", "", a.archivedAt ? "из архива" : "временный")); row.appendChild(nm2);
+      }
+      var inp = el("input"); inp.setAttribute("inputmode", "decimal"); inp.placeholder = "0,00"; inp.value = r.v; inp.setAttribute("aria-label", r.a === "me" ? "Моя доля" : a.name);
+      inp.oninput = function () { r.v = inp.value; paintTotal(); say("sp-msg2", ""); };
+      row.appendChild(inp);
+      if (r.a !== "me") {
+        var rm = el("button", "rm"); rm.type = "button"; rm.setAttribute("aria-label", "Убрать " + a.name);
+        rm.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        rm.onclick = function () { S.sp.rows.splice(i, 1); paintSp(); };
+        row.appendChild(rm);
+      }
+      host.appendChild(row);
+    });
+    $("sp-arch").hidden = !accounts().some(function (a) { return a.archivedAt && !S.sp.rows.some(function (r) { return r.a === a.id; }); });
+    paintTotal();
+  }
+  function fmtIn(v) { return Number(v).toFixed(2).replace(".", ","); }
+  $("sp-equal").onclick = function () {
+    var t = spTotal(), n = S.sp.rows.length; if (!(t > 0) || !n) return;
+    var cents = Math.round(t * 100), base = Math.floor(cents / n), extra = cents - base * n;
+    S.sp.rows.forEach(function (r) { r.v = fmtIn((base + (r.a === "me" ? extra : 0)) / 100); });
+    paintSp();
+  };
+  $("sp-rest").onclick = function () {
+    var t = spTotal(), others = 0;
+    S.sp.rows.forEach(function (r) { if (r.a !== "me") { var n = parseAmount(r.v); if (n > 0) others += n; } });
+    var rest = r2(t - others);
+    if (rest < 0) { say("sp-msg2", "Остальным уже распределено больше суммы чека."); return; }
+    S.sp.rows[0].v = rest > 0 ? fmtIn(rest) : "";
+    paintSp();
+  };
+  function saveSplit(requireFull) {
+    var t = spTotal(), d = rowDone();
+    if (!(t > 0)) { say("sp-msg2", "Сумма чека должна быть больше нуля."); return; }
+    if (d > t) { say("sp-msg2", "Распределено больше суммы чека."); return; }
+    if (requireFull && d !== t) { say("sp-msg2", "Распределено " + money(d) + " из " + money(t) + ". Распределите всё или нажмите «Распределить позже»."); return; }
+    var id = S.sp.id || uuid(), now = Date.now();
+    var lines = [];
+    S.sp.rows.forEach(function (r) { var n = parseAmount(r.v); if (n > 0) lines.push({ a: r.a, v: n }); });
+    var sp = { id: id, amount: t, date: $("sp-date").value, note: $("sp-note").value.trim(), lines: lines, closed: d === t, createdAt: S.sp.createdAt || now };
+    var items = [{ k: "split", p: sp }];
+    var oldOps = S.data.ops.filter(function (o) { return o.splitId === id; });
+    oldOps.forEach(function (o) { items.push({ k: "opDel", p: { id: o.id } }); });
+    var newOps = [];
+    lines.forEach(function (l, i) {
+      if (l.a === "me") return;
+      var o = { id: uuid(), accountId: l.a, type: "income", amount: l.v, date: sp.date, note: sp.note, splitId: id, createdAt: now + i };
+      newOps.push(o); items.push({ k: "op", p: o });
+    });
+    closeSplit();
+    mutateMany(items, function () {
+      upsertLocal(S.data.splits, sp);
+      S.data.ops = S.data.ops.filter(function (o) { return o.splitId !== id; }).concat(newOps);
+    });
+  }
+  $("sp-save").onclick = function () { saveSplit(true); };
+  $("sp-later").onclick = function () { saveSplit(false); };
+  $("sp-del").onclick = function () {
+    if (!S.sp || !S.sp.id) return;
+    if (!S.sp.confirmDel) { S.sp.confirmDel = true; this.textContent = "Точно удалить? Нажмите ещё раз"; return; }
+    var id = S.sp.id;
+    var items = [{ k: "splitDel", p: { id: id } }];
+    S.data.ops.filter(function (o) { return o.splitId === id; }).forEach(function (o) { items.push({ k: "opDel", p: { id: o.id } }); });
+    closeSplit();
+    mutateMany(items, function () {
+      S.data.splits = S.data.splits.filter(function (x) { return x.id !== id; });
+      S.data.ops = S.data.ops.filter(function (o) { return o.splitId !== id; });
+    });
+  };
+  $("sp-close").onclick = closeSplit;
+  $("sp-form").addEventListener("submit", function (e) { e.preventDefault(); });
+  $("q-split").onclick = function () { openSplit(null, 1); };
+
+  /* временный счёт */
+  $("sp-tmp").onclick = function () { $("tmp-name").value = ""; say("tmp-msg", ""); showLayer("tmp-sheet"); setTimeout(function () { $("tmp-name").focus(); }, 60); };
+  $("tmp-close").onclick = function () { hideLayer("tmp-sheet"); };
+  function addTemp() {
+    var name = $("tmp-name").value.trim();
+    if (!name) { say("tmp-msg", "Введите имя."); return; }
+    var a = { id: uuid(), name: name, start: 0, createdAt: Date.now(), temp: true, archivedAt: null, zeroSince: null };
+    putAccount(a);
+    if (S.sp) { S.sp.rows.push({ a: a.id, v: "" }); paintSp(); }
+    hideLayer("tmp-sheet");
+  }
+  $("tmp-go").onclick = addTemp;
+  $("tmp-name").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); addTemp(); } });
+
+  /* из архива */
+  $("sp-arch").onclick = function () {
+    var L = letterMap(), host = $("arc-rows"); host.textContent = "";
+    accounts().filter(function (a) { return a.archivedAt && !S.sp.rows.some(function (r) { return r.a === a.id; }); }).forEach(function (a) {
+      var row = el("div", "sp-row");
+      var av = avatar("av", L[a.id]); av.style.background = "#9fb8c0"; row.appendChild(av);
+      var nm = el("div", "nm", a.name); nm.appendChild(el("small", "", "в архиве с " + new Date(a.archivedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }))); row.appendChild(nm);
+      var b = el("button", "mini", "Добавить"); b.type = "button";
+      b.onclick = function () { S.sp.rows.push({ a: a.id, v: "" }); paintSp(); hideLayer("arc-sheet"); };
+      row.appendChild(b); host.appendChild(row);
+    });
+    showLayer("arc-sheet");
+  };
+  $("arc-close").onclick = function () { hideLayer("arc-sheet"); };
+
+  /* нераспределённые */
+  function paintUnalloc() {
+    var host = $("un-rows"); host.textContent = "";
+    var list = openSplits();
+    if (!list.length) { hideLayer("un-sheet"); return; }
+    var today = new Date(todayStr()).getTime();
+    list.forEach(function (sp) {
+      var done = splitDone(sp), card = el("div", "unc");
+      var t = el("div", "t"); t.appendChild(el("b", "", sp.note || "Чек")); t.appendChild(el("span", "", dayLabel(sp.date))); card.appendChild(t);
+      var bar = el("div", "bar"), fill = el("i"); fill.style.width = Math.min(100, Math.round(done / sp.amount * 100)) + "%"; bar.appendChild(fill); card.appendChild(bar);
+      var m = el("div", "m"); var lab = el("span", "", "Распределено ");
+      lab.appendChild(el("b", "num", money(done))); lab.appendChild(document.createTextNode(" из ")); lab.appendChild(el("b", "num", money(sp.amount)));
+      m.appendChild(lab);
+      var days = Math.max(0, Math.round((today - new Date(sp.date).getTime()) / DAY));
+      m.appendChild(el("span", "age" + (days >= 3 ? " old" : ""), days === 0 ? "сегодня" : (days === 1 ? "вчера" : days + " дн.")));
+      card.appendChild(m);
+      var b = el("button", "btn sec", "Распределить"); b.type = "button";
+      b.onclick = function () { hideLayer("un-sheet"); openSplit(sp, 2); };
+      card.appendChild(b); host.appendChild(card);
+    });
+  }
+  function openUnalloc() { paintUnalloc(); if (openSplits().length) showLayer("un-sheet"); }
+  $("un-close").onclick = function () { hideLayer("un-sheet"); };
 
   /* ---------- вход ---------- */
   $("login-email").value = lsGet("bal.email") || "";
@@ -742,8 +1104,9 @@ body.lock { overflow: hidden; }
   function exportObj() {
     return {
       version: 1, currency: cur(),
-      accounts: accounts().map(function (a) { return { id: a.id, name: a.name, start: a.start }; }),
-      ops: S.data.ops.map(function (o) { return { accountId: o.accountId, type: o.type, amount: o.amount, date: o.date, note: o.note, createdAt: o.createdAt }; })
+      accounts: accounts().map(function (a) { return { id: a.id, name: a.name, start: a.start, temp: !!a.temp }; }),
+      ops: S.data.ops.map(function (o) { return { accountId: o.accountId, type: o.type, amount: o.amount, date: o.date, note: o.note, splitId: o.splitId || null, createdAt: o.createdAt }; }),
+      splits: S.data.splits.map(function (x) { return { id: x.id, amount: x.amount, date: x.date, note: x.note, lines: x.lines, closed: x.closed, createdAt: x.createdAt }; })
     };
   }
   $("exp-go").onclick = function () {
@@ -765,13 +1128,22 @@ body.lock { overflow: hidden; }
     if (obj.currency && !S.data.settings) setSettings(String(obj.currency));
     obj.accounts.forEach(function (a, i) {
       var id = uuid(); map[a.id] = id;
-      putAccount({ id: id, name: String(a.name || "Счёт").slice(0, 40), start: Number(a.start) || 0, createdAt: now + i });
+      putAccount({ id: id, name: String(a.name || "Счёт").slice(0, 40), start: Number(a.start) || 0, createdAt: now + i, temp: !!a.temp });
       nAcc++;
+    });
+    var smap = {};
+    (Array.isArray(obj.splits) ? obj.splits : []).forEach(function (x) {
+      var amount = Number(x.amount);
+      if (!(amount > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(String(x.date))) return;
+      var sid = uuid(); smap[x.id] = sid;
+      var lines = (Array.isArray(x.lines) ? x.lines : []).map(function (l) { return { a: l.a === "me" ? "me" : map[l.a], v: Number(l.v) }; }).filter(function (l) { return l.a && l.v > 0; });
+      var sp = { id: sid, amount: r2(amount), date: x.date, note: String(x.note || "").slice(0, 120), lines: lines, closed: !!x.closed, createdAt: Number(x.createdAt) || now };
+      mutate("split", sp, function () { upsertLocal(S.data.splits, sp); });
     });
     obj.ops.forEach(function (o) {
       var acct = map[o.accountId]; var amount = Number(o.amount);
       if (!acct || !(amount > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(String(o.date)) || (o.type !== "income" && o.type !== "expense")) return;
-      putOp({ id: uuid(), accountId: acct, type: o.type, amount: r2(amount), date: o.date, note: String(o.note || "").slice(0, 120), createdAt: Number(o.createdAt) || now });
+      putOp({ id: uuid(), accountId: acct, type: o.type, amount: r2(amount), date: o.date, note: String(o.note || "").slice(0, 120), splitId: (o.splitId && smap[o.splitId]) || null, createdAt: Number(o.createdAt) || now });
       nOps++;
     });
     say("set-msg", "Импортировано: счетов " + nAcc + ", операций " + nOps + ".", true);
@@ -786,7 +1158,7 @@ body.lock { overflow: hidden; }
     var name = nameInput.value.trim(), start = parseAmount(startInput.value);
     if (!name) { say("set-msg", "Название счёта не может быть пустым."); return; }
     if (isNaN(start)) { say("set-msg", "Введите число, например 1500,50."); return; }
-    putAccount({ id: a.id, name: name, start: start, createdAt: a.createdAt });
+    putAccount(Object.assign({}, a, { name: name, start: start }));
     say("set-msg", "Сохранено.", true);
   }
 
@@ -846,20 +1218,25 @@ body.lock { overflow: hidden; }
 
   function render() {
     if (!S.uid) return;
-    var list = accounts();
-    if (!list.length) {
+    var listAll = accounts();
+    var list = listAll.filter(function (a) { return !a.archivedAt; });
+    var archived = listAll.filter(function (a) { return a.archivedAt; });
+    var L = letterMap();
+    if (!listAll.length) {
       if (!S.data.pulled && !S.data.settings) { showScreen("loading"); $("loading").textContent = navigator.onLine ? "Загружаю данные…" : "Нет сети. Первая загрузка требует интернета."; return; }
       showScreen("setup"); return;
     }
     showScreen("app");
-    var ids = {}; list.forEach(function (a) { ids[a.id] = a; });
-    var multi = list.length > 1;
-    if (!multi) S.view = list[0].id;
+    var ids = {}; listAll.forEach(function (a) { ids[a.id] = a; });
+    var multi = listAll.length > 1;
+    if (!multi) S.view = listAll[0].id;
+    else if (S.view === "archive") { if (!archived.length) S.view = "total"; }
     else if (S.view !== "total" && !ids[S.view]) S.view = "total";
     var view = S.view;
+    var viewAcct = ids[view] || null;
 
     var ym = todayStr().slice(0, 7);
-    var st = {}; list.forEach(function (a) { st[a.id] = { inc: 0, out: 0, month: 0, monthInc: 0 }; });
+    var st = {}; listAll.forEach(function (a) { st[a.id] = { inc: 0, out: 0, month: 0, monthInc: 0 }; });
     S.data.ops.forEach(function (o) {
       var s = st[o.accountId]; if (!s) return;
       var inMonth = o.date && o.date.slice(0, 7) === ym;
@@ -871,7 +1248,7 @@ body.lock { overflow: hidden; }
       scope.forEach(function (a) { t.start += a.start; t.inc += st[a.id].inc; t.out += st[a.id].out; t.month += st[a.id].month; t.monthInc += st[a.id].monthInc; });
       t.bal = r2(t.start + t.inc - t.out); return t;
     }
-    var scope = view === "total" ? list : [ids[view]];
+    var scope = (view === "total" || view === "archive") ? list : [ids[view]];
     var T = sum(scope), ALL = sum(list);
 
     ["tab-home", "tab-history", "tab-settings"].forEach(function (id) { $(id).hidden = id !== "tab-" + S.tab; });
@@ -880,17 +1257,20 @@ body.lock { overflow: hidden; }
     });
 
     /* форма: список счетов для select и чипы */
-    var sig = list.map(function (a) { return a.id + "|" + a.name; }).join("\n");
+    var edOp = S.editing ? S.data.ops.filter(function (o) { return o.id === S.editing; })[0] : null;
+    var chipList = list.slice();
+    if (edOp && ids[edOp.accountId] && ids[edOp.accountId].archivedAt) chipList.push(ids[edOp.accountId]);
+    var sig = chipList.map(function (a) { return a.id + "|" + a.name; }).join("\n");
     var fa = $("op-acct");
     if (sig !== S.selSig) {
       S.selSig = sig; var keep = fa.value; fa.textContent = "";
-      list.forEach(function (a) { var o = el("option", "", a.name); o.value = a.id; fa.appendChild(o); });
+      chipList.forEach(function (a) { var o = el("option", "", a.name); o.value = a.id; fa.appendChild(o); });
       fa.value = ids[keep] ? keep : list[0].id;
     }
     $("amt-cur").textContent = cur();
-    $("op-acct-wrap").hidden = !multi;
+    $("op-acct-wrap").hidden = chipList.length < 2;
     var chips = $("acct-chips"); chips.textContent = "";
-    list.forEach(function (a) {
+    chipList.forEach(function (a) {
       var c = el("button", "chip", a.name); c.type = "button";
       c.setAttribute("aria-pressed", String(fa.value === a.id));
       c.onclick = function () { fa.value = a.id; S.lastAcct = a.id; render(); };
@@ -901,14 +1281,27 @@ body.lock { overflow: hidden; }
     $("eyebrow").textContent = multi ? "Доступно Total · все счета" : "Доступно · " + list[0].name;
     var b = $("balance"); b.textContent = money(ALL.bal); b.className = "hero-big num" + (ALL.bal < 0 ? " neg" : "");
     var al = $("acc-list"); al.textContent = "";
+    var ops_ = openSplits();
+    if (ops_.length) {
+      var left = ops_.reduce(function (t, x) { return t + (x.amount - splitDone(x)); }, 0);
+      var uc = el("button", "acc-card"); uc.type = "button"; uc.style.setProperty("--c", "#FDC323");
+      var uico = el("span", "ico yl"); uico.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M9 9h6M9 13h4"/></svg>';
+      var utx = el("span", "grow");
+      utx.appendChild(el("div", "bal", "Нераспределённые"));
+      utx.appendChild(el("div", "sub", ops_.length + " " + plural(ops_.length, "чек", "чека", "чеков") + " · " + money(r2(left))));
+      uc.appendChild(uico); uc.appendChild(utx); uc.appendChild(el("span", "badge", String(ops_.length)));
+      uc.onclick = openUnalloc;
+      al.appendChild(uc);
+    }
     list.forEach(function (a, i) {
       var Sx = sum([a]);
       var card = el("button", "acc-card"); card.type = "button";
       card.style.setProperty("--c", ACC_COL[i % ACC_COL.length]);
-      var ico = el("span", "ico"); ico.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ACC_ICON[i % ACC_ICON.length] + "</svg>";
+      var ico = el("span", "ico lt" + (L[a.id].length > 1 ? " two" : ""), L[a.id]);
       var txt = el("span", "");
       txt.appendChild(el("div", "bal num" + (Sx.bal < 0 ? " neg" : ""), money(Sx.bal)));
-      txt.appendChild(el("div", "nm", a.name));
+      var nm = el("div", "nm", a.name); if (a.temp) nm.appendChild(el("span", "tagt", "временный"));
+      txt.appendChild(nm);
       card.appendChild(ico); card.appendChild(txt);
       card.onclick = function () { S.view = a.id; saveView(); setTab("history"); };
       al.appendChild(card);
@@ -916,31 +1309,57 @@ body.lock { overflow: hidden; }
 
     /* настройки */
     var sc = $("set-currency"); if (sc.value !== cur() && !sc.matches(":focus")) sc.value = cur();
+    if (!$("un-sheet").hidden) paintUnalloc();
     var edSig = list.map(function (a) { return a.id + "|" + a.name + "|" + a.start; }).join("\n") + "#" + S.confirmAcct;
     if (edSig !== S.edSig && !$("acct-editor").contains(document.activeElement)) { S.edSig = edSig; buildEditor(list); }
 
     /* история */
     var pills = $("hist-pills"); pills.textContent = ""; pills.hidden = !multi;
-    [{ id: "total", name: "Все счета" }].concat(list).forEach(function (a) {
-      var pb = el("button", "pill2" + (view === a.id ? " on" : ""), a.name); pb.type = "button";
+    var pillList = [{ id: "total", name: "Все счета" }].concat(list);
+    if (archived.length) pillList.push({ id: "archive", name: "Архив" });
+    var inArch = view === "archive" || (viewAcct && viewAcct.archivedAt);
+    pillList.forEach(function (a) {
+      var on = a.id === "archive" ? inArch : view === a.id;
+      var pb = el("button", "pill2" + (on ? " on" : ""), a.name); pb.type = "button";
       pb.onclick = function () { S.view = a.id; S.confirmId = null; saveView(); render(); };
       pills.appendChild(pb);
     });
-    var sm = $("hist-sum"); sm.textContent = "";
-    sm.appendChild(el("div", "sum-name", view === "total" ? "Все счета · Total" : ids[view].name));
+    var sm = $("hist-sum"); sm.textContent = ""; sm.hidden = view === "archive";
+    var host = $("days"); host.textContent = "";
+    if (view === "archive") {
+      $("count").textContent = ""; paintSync();
+      var note = el("div", "notebox", "Временные счета с балансом 0 дольше суток. Тап открывает историю. Если на счёте появится сумма, он вернётся автоматически.");
+      note.style.marginBottom = "14px"; host.appendChild(note);
+      archived.forEach(function (a) {
+        var row = el("button", "arch-row"); row.type = "button";
+        row.appendChild(el("span", "av" + (L[a.id].length > 1 ? " two" : ""), L[a.id]));
+        var nm = el("span", "nm", a.name); nm.appendChild(el("small", "", "в архиве с " + new Date(a.archivedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "short" })));
+        row.appendChild(nm);
+        row.appendChild(el("span", "v num", money(balanceOf(a))));
+        row.onclick = function () { S.view = a.id; saveView(); render(); };
+        host.appendChild(row);
+      });
+      return;
+    }
+    var sname = el("div", "sum-name", view === "total" ? "Все счета · Total" : ids[view].name);
+    if (viewAcct && viewAcct.temp) sname.appendChild(el("span", "tagt", viewAcct.archivedAt ? "в архиве" : "временный"));
+    sm.appendChild(sname);
     sm.appendChild(el("div", "sum-bal num" + (T.bal < 0 ? " neg" : ""), money(T.bal)));
     var stats = el("div", "sum-stats");
     function stat(label, val, cls) { var d = el("div", "stat"); d.appendChild(el("div", "l", label)); d.appendChild(el("div", "v num " + cls, val)); return d; }
     stats.appendChild(stat("Расходы за месяц", "−" + money(r2(T.month)), "out"));
     stats.appendChild(stat("Пополнения за месяц", "+" + money(r2(T.monthInc)), "in"));
     sm.appendChild(stats);
+    if (viewAcct && viewAcct.temp && !viewAcct.archivedAt && viewAcct.zeroSince) {
+      var hrs = Math.ceil((viewAcct.zeroSince + DAY - Date.now()) / 3600000);
+      sm.appendChild(el("div", "warnbox", "Баланс 0. Если до завтра ничего не изменится, счёт уйдёт в архив" + (hrs > 0 ? " (через " + hrs + " ч)" : " (скоро)") + ". История сохранится."));
+    }
 
     var shown = S.data.ops.filter(function (o) { return ids[o.accountId] && (view === "total" || o.accountId === view); });
     $("count").textContent = shown.length ? "Операций: " + shown.length : "";
     var days = {};
     shown.forEach(function (o) { (days[o.date] = days[o.date] || []).push(o); });
     var keys = Object.keys(days).sort().reverse();
-    var host = $("days"); host.textContent = "";
     paintSync();
     if (!keys.length) { host.appendChild(el("div", "empty-state", "Операций пока нет. Добавьте первую на вкладке «Баланс».")); return; }
     keys.forEach(function (k) {
@@ -955,12 +1374,13 @@ body.lock { overflow: hidden; }
         var row = el("div", "op"); row.tabIndex = 0; row.setAttribute("role", "button");
         row.setAttribute("aria-label", "Изменить операцию");
         var info = el("div", "info");
-        info.appendChild(el("div", "n", o.note || (o.type === "income" ? "Пополнение" : "Расход")));
+        info.appendChild(el("div", "n", o.splitId ? (o.note ? o.note + " · разделение" : "Разделение") : (o.note || (o.type === "income" ? "Пополнение" : "Расход"))));
         if (view === "total") info.appendChild(el("div", "s", ids[o.accountId].name));
         row.appendChild(info);
         row.appendChild(el("div", "a num " + (o.type === "income" ? "in" : "out"), (o.type === "income" ? "+" : "−") + money(o.amount)));
-        row.onclick = function () { startEdit(o); };
-        row.addEventListener("keydown", function (e) { if (e.key === "Enter") startEdit(o); });
+        var openIt = function () { var sp = o.splitId && S.data.splits.filter(function (x) { return x.id === o.splitId; })[0]; if (sp) openSplit(sp, 2); else startEdit(o); };
+        row.onclick = openIt;
+        row.addEventListener("keydown", function (e) { if (e.key === "Enter") openIt(); });
         card.appendChild(row);
       });
       host.appendChild(card);
