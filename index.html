@@ -268,6 +268,14 @@ body.lock { overflow: hidden; }
 .sheet .fld.left { text-align: left; }
 .sheet.tall { gap: 10px; }
 .msg.center { text-align: center; }
+.chips.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; }
+.chips.two .chip { padding: 10px 6px; font-size: 13.5px; text-align: center; overflow-wrap: anywhere; }
+.sp-total { flex-wrap: wrap; gap: 2px 12px; font-size: 13.5px; }
+.sp-total span:last-child { flex: 1 1 auto; text-align: right; white-space: nowrap; }
+.sp-row { gap: 10px; padding: 10px; }
+.sp-row input { width: 92px; font-size: 15px; padding: 9px 10px; }
+.sp-row .nm small { font-size: 11.5px; }
+.lnk { padding: 4px; }
 .sp-step { display: flex; flex-direction: column; gap: 12px; }
 .sp-step[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
@@ -441,9 +449,9 @@ body.lock { overflow: hidden; }
     </div>
     <div id="sp-s2" class="sp-step" hidden>
       <div class="sp-sub" id="sp-sub"></div>
-      <div class="chips"><button class="chip soft" id="sp-equal" type="button">Поделить поровну</button><button class="chip soft" id="sp-rest" type="button">Остаток на меня</button></div>
+      <div class="chips two"><button class="chip soft" id="sp-equal" type="button">Поделить поровну</button><button class="chip soft" id="sp-rest" type="button">Остаток на меня</button></div>
       <div class="sp-rows" id="sp-rows"></div>
-      <div class="chips"><button class="chip" id="sp-tmp" type="button">+ Временный счёт</button><button class="chip" id="sp-arch" type="button">Из архива</button></div>
+      <div class="chips two"><button class="chip" id="sp-tmp" type="button">+ Временный счёт</button><button class="chip" id="sp-arch" type="button">Из архива</button></div>
       <div class="sp-total" id="sp-total"></div>
       <div class="msg center" id="sp-msg2" role="status"></div>
       <button class="btn primary big" id="sp-save" type="button">Сохранить</button>
@@ -713,6 +721,7 @@ body.lock { overflow: hidden; }
     });
     return map;
   }
+  function num2(v) { try { return new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v); } catch (e) { return v.toFixed(2); } }
   function plural(n, one, few, many) {
     var m = n % 100, d = n % 10;
     if (m >= 11 && m <= 14) return many;
@@ -762,6 +771,9 @@ body.lock { overflow: hidden; }
   $("op-acct").addEventListener("change", function () { S.lastAcct = this.value; });
 
   function setTab(t) {
+    if (t !== S.tab) {
+      if (t === "home") navCollapseTabs(); else navPush("tab", t, S.tab);
+    }
     S.tab = t;
     render();
     if (t === "settings") refreshMfaStatus();
@@ -782,12 +794,14 @@ body.lock { overflow: hidden; }
     say("op-msg", "");
   }
   function showSheet() {
+    if ($("op-form").hidden) navPush("op", "op");
     $("sheet-dim").hidden = false; $("op-form").hidden = false;
     document.body.classList.add("lock");
     $("amt-cur").textContent = cur();
     render();
   }
-  function closeSheet() {
+  function closeSheet(fromNav) {
+    if (fromNav !== true && !$("op-form").hidden) navPop("op", "op");
     $("op-form").hidden = true;
     if (!S.layers.length) { $("sheet-dim").hidden = true; document.body.classList.remove("lock"); }
     resetForm(); setType("expense");
@@ -848,12 +862,47 @@ body.lock { overflow: hidden; }
 
 
   /* ---------- разделение счёта ---------- */
+  /* кнопка «назад» (Android): закрывает окно, затем возвращает на предыдущую вкладку; выход только с главного */
+  var nav = [], navBusy = false, navPend = 0, navTimer = null;
+  function navPushReal() { try { history.pushState({ bal: 1 }, ""); } catch (e) {} }
+  function navPush(t, v, prev) {
+    nav.push({ t: t, v: v, prev: prev });
+    if (navBusy) navPend++; else navPushReal();
+  }
+  function navRelease() {
+    navBusy = false; clearTimeout(navTimer);
+    while (navPend > 0) { navPend--; navPushReal(); }
+  }
+  function navBack(n) {
+    if (n < 1) return;
+    navBusy = true;
+    clearTimeout(navTimer); navTimer = setTimeout(navRelease, 500);
+    try { history.go(-n); } catch (e) { navRelease(); }
+  }
+  function navPop(t, v) {
+    for (var i = nav.length - 1; i >= 0; i--) {
+      if (nav[i].t === t && nav[i].v === v) { var k = nav.length - i; nav.splice(i); navBack(k); return; }
+    }
+  }
+  function navCollapseTabs() {
+    var k = 0; while (nav.length - 1 - k >= 0 && nav[nav.length - 1 - k].t === "tab") k++;
+    if (k) { nav.splice(nav.length - k); navBack(k); }
+  }
+  window.addEventListener("popstate", function () {
+    if (navBusy) { navRelease(); return; }
+    var e = nav.pop(); if (!e) return;
+    if (e.t === "layer") { if (e.v === "sp-form") S.sp = null; hideLayer(e.v, true); }
+    else if (e.t === "op") closeSheet(true);
+    else if (e.t === "tab") { S.tab = e.prev; render(); window.scrollTo(0, 0); }
+  });
+
   function showLayer(id) {
     var e = $(id); e.hidden = false;
-    if (S.layers.indexOf(id) < 0) S.layers.push(id);
+    if (S.layers.indexOf(id) < 0) { S.layers.push(id); navPush("layer", id); }
     $("sheet-dim").hidden = false; document.body.classList.add("lock");
   }
-  function hideLayer(id) {
+  function hideLayer(id, fromNav) {
+    if (fromNav !== true) navPop("layer", id);
     $(id).hidden = true;
     S.layers = S.layers.filter(function (x) { return x !== id; });
     if (!S.layers.length && $("op-form").hidden) { $("sheet-dim").hidden = true; document.body.classList.remove("lock"); }
@@ -907,7 +956,7 @@ body.lock { overflow: hidden; }
     box.className = "sp-total" + (diff === 0 ? " ok" : (diff < 0 ? " bad" : ""));
     box.textContent = "";
     box.appendChild(el("span", "", diff < 0 ? "Больше суммы на" : "Распределено"));
-    box.appendChild(el("span", "num", diff < 0 ? money(-diff) : money(d) + " из " + money(t)));
+    box.appendChild(el("span", "num", diff < 0 ? money(-diff) : num2(d) + " из " + money(t)));
   }
   function paintSp() {
     var acc = {}; accounts().forEach(function (a) { acc[a.id] = a; });
@@ -1039,7 +1088,7 @@ body.lock { overflow: hidden; }
       var t = el("div", "t"); t.appendChild(el("b", "", sp.note || "Чек")); t.appendChild(el("span", "", dayLabel(sp.date))); card.appendChild(t);
       var bar = el("div", "bar"), fill = el("i"); fill.style.width = Math.min(100, Math.round(done / sp.amount * 100)) + "%"; bar.appendChild(fill); card.appendChild(bar);
       var m = el("div", "m"); var lab = el("span", "", "Распределено ");
-      lab.appendChild(el("b", "num", money(done))); lab.appendChild(document.createTextNode(" из ")); lab.appendChild(el("b", "num", money(sp.amount)));
+      lab.appendChild(el("b", "num", num2(done))); lab.appendChild(document.createTextNode(" из ")); lab.appendChild(el("b", "num", money(sp.amount)));
       m.appendChild(lab);
       var days = Math.max(0, Math.round((today - new Date(sp.date).getTime()) / DAY));
       m.appendChild(el("span", "age" + (days >= 3 ? " old" : ""), days === 0 ? "сегодня" : (days === 1 ? "вчера" : days + " дн.")));
