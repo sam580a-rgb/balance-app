@@ -1,6 +1,6 @@
 /* Service worker: оболочка приложения доступна без сети.
    Данные хранит само приложение (локальная копия и очередь отправки). */
-var VERSION = "bal-v10";
+var VERSION = "bal-v11";
 var SHELL = [
   "./",
   "index.html",
@@ -8,6 +8,9 @@ var SHELL = [
   "vendor/supabase.js",
   "icons/icon-192.png",
   "icons/icon-512.png",
+  "icons/maskable-192.png",
+  "icons/maskable-512.png",
+  "icons/favicon-48.png",
   "icons/apple-touch-icon.png"
 ];
 

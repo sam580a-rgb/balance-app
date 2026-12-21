@@ -2,13 +2,14 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Мой баланс</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Баланс">
+<meta name="apple-mobile-web-app-title" content="Мой баланс">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#d3eef5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap">
@@ -32,6 +33,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; background: #d3eef5; }
+html, body { touch-action: pan-x pan-y; }
 html::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, #d3eef5 0%, #f3f7f9 340px, #f3f7f9 100%); }
 body {
   margin: 0;
@@ -278,6 +280,22 @@ body.lock { overflow: hidden; }
 .lnk { padding: 4px; }
 .sp-step { display: flex; flex-direction: column; gap: 12px; }
 .sp-step[hidden] { display: none; }
+
+/* --- настройки списком --- */
+.gh { font-size: 12.5px; color: #7a959c; font-weight: 600; margin: 0 6px 6px; }
+.grp { background: #fff; border-radius: 20px; box-shadow: 0 4px 16px rgba(15,47,54,.07); overflow: hidden; }
+.st { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 0; border-top: 1px solid #edf2f4; background: transparent; width: 100%; text-align: left; font: inherit; color: var(--fg); cursor: pointer; }
+.st:first-child { border-top: 0; }
+.st .i { width: 34px; height: 34px; border-radius: 50%; background: #e1f1f4; color: #2c6f7e; display: flex; align-items: center; justify-content: center; flex: none; }
+.st .i svg, .st .c svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.st .t { flex: 1; font-weight: 600; font-size: 16px; min-width: 0; }
+.st .v { color: var(--muted); font-size: 15px; white-space: nowrap; }
+.st .v.g { color: #00785D; font-weight: 600; }
+.st .c { color: #9bb1b8; display: flex; }
+.logout { border-radius: 26px; height: 52px; background: #fff; }
+.hint.ver { text-align: center; color: #7a959c; font-size: 12.5px; }
+.sheet .sect { border: 0; padding: 0; }
+.sp-row input { font-size: 16px; }
 @media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -361,62 +379,12 @@ body.lock { overflow: hidden; }
     <!-- Настройки -->
     <section id="tab-settings" class="page" hidden>
       <h2 class="title">Настройки</h2>
-
-      <div class="panel flat">
-        <h3>Безопасность</h3>
-        <div id="mfa-status">Двухфакторная защита: проверяю…</div>
-        <div class="actions"><button class="btn" id="mfa-enable" type="button" hidden>Включить двухфакторную защиту</button></div>
-        <div id="mfa-box" class="sect" hidden>
-          <div class="hint">Отсканируйте QR-код в приложении-аутентификаторе (Google Authenticator, Microsoft Authenticator, 1Password) или введите ключ вручную. Ключ сохраните в менеджер паролей: он понадобится, если вы потеряете телефон.</div>
-          <img class="qr" id="mfa-qr" alt="QR-код для аутентификатора">
-          <div class="secret" id="mfa-secret"></div>
-          <label for="mfa-setup-code">Код из приложения
-            <input id="mfa-setup-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
-          </label>
-          <div class="actions"><button class="btn primary" id="mfa-confirm" type="button">Подтвердить и включить</button></div>
-        </div>
-        <div class="msg" id="mfa-setup-msg" role="status"></div>
-      </div>
-
-      <div class="panel flat">
-        <h3>Счета</h3>
-        <div id="acct-editor" class="sect"></div>
-        <div class="acct-edit" id="acct-add">
-          <label for="new-name">Новый счёт
-            <input id="new-name" maxlength="40" placeholder="Название, например Карта или Наличные">
-          </label>
-          <label for="new-start">Начальный баланс
-            <input id="new-start" inputmode="decimal" placeholder="0,00">
-          </label>
-          <div class="actions"><button class="btn" id="new-go" type="button">Добавить счёт</button></div>
-        </div>
-        <div class="hint">Балансы счетов независимы. Изменение начального баланса пересчитывает остаток, операции остаются как есть.</div>
-      </div>
-
-      <div class="panel flat">
-        <h3>Валюта</h3>
-        <label for="set-currency">Общая для всех счетов
-          <select id="set-currency"></select>
-        </label>
-        <div class="actions"><button class="btn" id="cur-save" type="button">Сохранить валюту</button></div>
-      </div>
-
-      <div class="panel flat">
-        <h3>Данные</h3>
-        <div class="actions">
-          <button class="btn" id="exp-go" type="button">Скопировать данные</button>
-          <button class="btn" id="imp-toggle" type="button">Импорт</button>
-        </div>
-        <textarea id="data-box" hidden aria-label="Данные в формате JSON" spellcheck="false"></textarea>
-        <div class="actions" id="imp-actions" hidden>
-          <button class="btn primary" id="imp-go" type="button">Импортировать</button>
-        </div>
-        <div class="hint">Импорт добавляет данные к уже существующим.</div>
-      </div>
-
+      <div><div class="gh">Защита</div><div class="grp"><button class="st" id="st-mfa-row" type="button"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="t">Двухфакторная защита</span><span class="v" id="st-mfa-v"></span><span class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button></div></div>
+      <div><div class="gh">Счета и валюта</div><div class="grp"><button class="st" id="st-acc-row" type="button"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span class="t">Счета</span><span class="v" id="st-acc-v"></span><span class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button><button class="st" id="st-cur-row" type="button"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5c.5-1 1.5-1.5 2.5-1.5 1.5 0 2.5.8 2.5 2s-1 1.6-2.5 2-2.5.8-2.5 2 1 2 2.5 2c1 0 2-.5 2.5-1.5"/></svg></span><span class="t">Валюта</span><span class="v" id="st-cur-v"></span><span class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button></div></div>
+      <div><div class="gh">Данные</div><div class="grp"><button class="st" id="st-data-row" type="button"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg></span><span class="t">Экспорт и импорт</span><span class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button></div></div>
       <div class="msg" id="set-msg" role="status"></div>
-      <div class="actions"><button class="btn danger" id="logout" type="button">Выйти из аккаунта</button></div>
-      <div class="hint" id="app-ver">Версия приложения: 10</div>
+      <button class="btn danger logout" id="logout" type="button">Выйти из аккаунта</button>
+      <div class="hint ver" id="app-ver">Версия приложения: 11</div>
     </section>
   </div>
 
@@ -482,6 +450,61 @@ body.lock { overflow: hidden; }
     <div class="sp-rows" id="un-rows"></div>
   </div>
 
+  <div class="sheet tall" id="st-mfa" hidden role="dialog" aria-modal="true" aria-labelledby="st-mfa-t">
+    <div class="handle"></div>
+    <div class="sh-h"><h2 id="st-mfa-t">Двухфакторная защита</h2><button class="cl" id="st-mfa-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="mfa-status">Двухфакторная защита: проверяю…</div>
+    <div class="actions"><button class="btn" id="mfa-enable" type="button" hidden>Включить двухфакторную защиту</button></div>
+    <div id="mfa-box" class="sect" hidden>
+      <div class="hint">Отсканируйте QR-код в приложении-аутентификаторе (Google Authenticator, Microsoft Authenticator, 1Password) или введите ключ вручную. Ключ сохраните в менеджер паролей: он понадобится, если вы потеряете телефон.</div>
+      <img class="qr" id="mfa-qr" alt="QR-код для аутентификатора">
+      <div class="secret" id="mfa-secret"></div>
+      <label for="mfa-setup-code">Код из приложения
+        <input id="mfa-setup-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+      </label>
+      <div class="actions"><button class="btn primary" id="mfa-confirm" type="button">Подтвердить и включить</button></div>
+    </div>
+    <div class="msg" id="mfa-setup-msg" role="status"></div>
+  </div>
+  <div class="sheet tall" id="st-acc" hidden role="dialog" aria-modal="true" aria-labelledby="st-acc-t">
+    <div class="handle"></div>
+    <div class="sh-h"><h2 id="st-acc-t">Счета</h2><button class="cl" id="st-acc-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="acct-editor" class="sect"></div>
+    <div class="acct-edit" id="acct-add">
+      <label for="new-name">Новый счёт
+        <input id="new-name" maxlength="40" placeholder="Название, например Карта или Наличные">
+      </label>
+      <label for="new-start">Начальный баланс
+        <input id="new-start" inputmode="decimal" placeholder="0,00">
+      </label>
+      <div class="actions"><button class="btn" id="new-go" type="button">Добавить счёт</button></div>
+    </div>
+    <div class="msg set-msg-mirror" role="status"></div>
+    <div class="hint">Балансы счетов независимы. Изменение начального баланса пересчитывает остаток, операции остаются как есть.</div>
+  </div>
+  <div class="sheet tall" id="st-cur" hidden role="dialog" aria-modal="true" aria-labelledby="st-cur-t">
+    <div class="handle"></div>
+    <div class="sh-h"><h2 id="st-cur-t">Валюта</h2><button class="cl" id="st-cur-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <label for="set-currency">Общая для всех счетов
+      <select id="set-currency"></select>
+    </label>
+    <div class="msg set-msg-mirror" role="status"></div>
+    <div class="actions"><button class="btn primary" id="cur-save" type="button">Сохранить валюту</button></div>
+  </div>
+  <div class="sheet tall" id="st-data" hidden role="dialog" aria-modal="true" aria-labelledby="st-data-t">
+    <div class="handle"></div>
+    <div class="sh-h"><h2 id="st-data-t">Экспорт и импорт</h2><button class="cl" id="st-data-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="actions">
+      <button class="btn" id="exp-go" type="button">Скопировать данные</button>
+      <button class="btn" id="imp-toggle" type="button">Импорт</button>
+    </div>
+    <textarea id="data-box" hidden aria-label="Данные в формате JSON" spellcheck="false"></textarea>
+    <div class="actions" id="imp-actions" hidden>
+      <button class="btn primary" id="imp-go" type="button">Импортировать</button>
+    </div>
+    <div class="msg set-msg-mirror" role="status"></div>
+    <div class="hint">Импорт добавляет данные к уже существующим.</div>
+  </div>
 </main>
 
 <nav class="tabbar" id="tabbar" aria-label="Разделы" hidden>
@@ -570,7 +593,10 @@ body.lock { overflow: hidden; }
     return d.toLocaleDateString("ru-RU", { weekday: "short", day: "numeric", month: "long" });
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function say(id, text, info) { var m = $(id); m.textContent = text || ""; m.className = "msg" + (info ? " info" : ""); }
+  function say(id, text, info) {
+    var m = $(id); m.textContent = text || ""; m.className = "msg" + (info ? " info" : "");
+    if (id === "set-msg") Array.prototype.forEach.call(document.querySelectorAll(".set-msg-mirror"), function (x) { x.textContent = text || ""; x.className = "msg set-msg-mirror" + (info ? " info" : ""); });
+  }
 
   function fillCurrency(sel) {
     sel.textContent = "";
@@ -1102,6 +1128,15 @@ body.lock { overflow: hidden; }
   function openUnalloc() { paintUnalloc(); if (openSplits().length) showLayer("un-sheet"); }
   $("un-close").onclick = function () { hideLayer("un-sheet"); };
 
+
+  /* ---------- настройки: строки открывают шторки ---------- */
+  [["st-mfa-row", "st-mfa"], ["st-acc-row", "st-acc"], ["st-cur-row", "st-cur"], ["st-data-row", "st-data"]].forEach(function (p) {
+    $(p[0]).onclick = function () { showLayer(p[1]); if (p[1] === "st-mfa") refreshMfaStatus(); };
+    $(p[1] + "-x").onclick = function () { hideLayer(p[1]); };
+  });
+  document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+  document.addEventListener("gesturechange", function (e) { e.preventDefault(); });
+
   /* ---------- вход ---------- */
   $("login-email").value = lsGet("bal.email") || "";
   $("login-go").onclick = async function () {
@@ -1359,6 +1394,7 @@ body.lock { overflow: hidden; }
 
     /* настройки */
     var sc = $("set-currency"); if (sc.value !== cur() && !sc.matches(":focus")) sc.value = cur();
+    $("st-cur-v").textContent = cur(); $("st-acc-v").textContent = String(list.length);
     if (!$("un-sheet").hidden) paintUnalloc();
     var edSig = list.map(function (a) { return a.id + "|" + a.name + "|" + a.start; }).join("\n") + "#" + S.confirmAcct;
     if (edSig !== S.edSig && !$("acct-editor").contains(document.activeElement)) { S.edSig = edSig; buildEditor(list); }
@@ -1450,18 +1486,19 @@ body.lock { overflow: hidden; }
     return (f && f.data && f.data.totp) || [];
   }
   async function refreshMfaStatus() {
-    var st = $("mfa-status");
-    if (!navigator.onLine) { st.textContent = "Двухфакторная защита: нет сети, статус неизвестен"; return; }
+    var st = $("mfa-status"), sv = $("st-mfa-v");
+    function setv(t, good) { sv.textContent = t; sv.className = "v" + (good ? " g" : ""); }
+    if (!navigator.onLine) { st.textContent = "Двухфакторная защита: нет сети, статус неизвестен"; setv("нет сети"); return; }
     try {
       var t = await verifiedFactors();
       if (t.length) {
-        st.textContent = "Двухфакторная защита: включена"; st.className = "status-ok";
+        st.textContent = "Двухфакторная защита: включена"; st.className = "status-ok"; setv("Включена", true);
         $("mfa-enable").hidden = true; $("mfa-box").hidden = true;
       } else {
-        st.textContent = "Двухфакторная защита: выключена"; st.className = "";
+        st.textContent = "Двухфакторная защита: выключена"; st.className = ""; setv("Выключена");
         $("mfa-enable").hidden = !!S.enrollId;
       }
-    } catch (e) { st.textContent = "Двухфакторная защита: не удалось проверить статус"; }
+    } catch (e) { st.textContent = "Двухфакторная защита: не удалось проверить статус"; setv("не проверено"); }
   }
   $("mfa-enable").onclick = async function () {
     say("mfa-setup-msg", "");
